@@ -440,8 +440,8 @@ input, textarea { font: inherit; color: inherit; }
 /* ============ Skills ============ */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 .skill-card {
   background: var(--white);
@@ -469,13 +469,6 @@ input, textarea { font: inherit; color: inherit; }
   font-size: 18px;
   margin-bottom: 10px;
   font-weight: 700;
-}
-.skill-card p {
-  font-size: 14px;
-  color: var(--ink-muted);
-  line-height: 1.75;
-  margin-bottom: 16px;
-  min-height: 44px;
 }
 .tag-list {
   display: flex;
@@ -867,6 +860,7 @@ a.contact-card:hover {
 
 /* ============ Responsive ============ */
 @media (max-width: 1120px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
