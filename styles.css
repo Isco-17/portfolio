@@ -225,7 +225,7 @@ input, textarea { font: inherit; color: inherit; }
 /* ============ Hero ============ */
 .hero {
   position: relative;
-  padding: 150px 0 72px;
+  padding: 124px 0 72px;
   background: #f6f8f6;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
@@ -260,22 +260,29 @@ input, textarea { font: inherit; color: inherit; }
   mask-image: radial-gradient(ellipse 70% 80% at 50% 30%, black 0%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 30%, black 0%, transparent 100%);
 }
-.hero-inner { position: relative; max-width: 860px; }
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 320px);
+  gap: 64px;
+  align-items: center;
+}
+.hero-copy { min-width: 0; }
+.hero-photo { width: 100%; max-width: 320px; justify-self: end; }
 .hero-eyebrow { margin-bottom: 24px; animation: fadeUp .7s ease both; }
 .hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(36px, 6.2vw, 68px);
+  font-size: clamp(36px, 5vw, 60px);
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin-bottom: 28px;
-  max-width: 900px;
   animation: fadeUp .7s ease .1s both;
 }
 .hero-lead {
-  font-size: 18px;
-  line-height: 1.9;
+  font-size: 17px;
+  line-height: 1.85;
   color: var(--ink-muted);
-  max-width: 700px;
+  max-width: 620px;
   margin-bottom: 36px;
   animation: fadeUp .7s ease .2s both;
 }
@@ -362,12 +369,7 @@ input, textarea { font: inherit; color: inherit; }
 }
 
 /* ============ About ============ */
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-  gap: 72px;
-  align-items: start;
-}
+.about-grid { max-width: 860px; }
 .photo-frame { position: relative; }
 .photo-placeholder {
   aspect-ratio: 4 / 5;
@@ -890,20 +892,21 @@ a.contact-card:hover {
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
-  .about-grid,
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-photo { justify-self: start; max-width: 340px; }
   .experience-grid,
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .about-photo-col { max-width: 440px; }
   .photo-badge { position: relative; left: auto; bottom: auto; margin-top: 14px; display: inline-flex; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .section { padding: 72px 0; }
-  .hero { padding: 128px 0 56px; }
-  .hero-lead { font-size: 17px; }
+  .hero { padding: 112px 0 56px; }
+  .hero-photo { max-width: 300px; }
+  .hero-actions { margin-bottom: 36px; }
   .meta-divider { display: none; }
   .hero-meta { gap: 20px 32px; }
   .nav-toggle { display: inline-flex; }
