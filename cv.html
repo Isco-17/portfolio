@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CV - Opeto Isaac, Software Engineering student at Makerere University & Full-Stack Developer">
+  <title>Opeto Isaac | CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f2d2a;
+      --muted: #556764;
+      --accent: #2f7a5e;
+      --line: #dbe5e0;
+      --soft: #f5f8f6;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: #eef2f0;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    p, h1, h2, h3, h4, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .toolbar a.back {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toolbar a.back:hover { color: var(--accent); }
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #24634c; }
+
+    .page {
+      max-width: 960px;
+      margin: 20px auto 40px;
+      background: #fff;
+      padding: 56px 56px 48px;
+      box-shadow: 0 8px 30px rgba(31,45,42,0.08);
+      border: 1px solid #e6ece9;
+    }
+
+    /* Header */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .cv-identity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .cv-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .cv-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 40px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .cv-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cv-contact {
+      text-align: right;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    .cv-contact a { color: var(--muted); }
+    .cv-contact span { display: block; }
+
+    /* Layout */
+    .cv-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .cv-main { min-width: 0; }
+    .cv-side {
+      min-width: 0;
+      padding-left: 32px;
+      border-left: 1px solid var(--line);
+    }
+
+    /* Sections */
+    .cv-section { margin-bottom: 28px; }
+    .cv-section:last-child { margin-bottom: 0; }
+    .sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-title::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* Entries */
+    .entry { margin-bottom: 22px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .entry-role {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .entry-date {
+      font-size: 12px;
+      color: #6a7a74;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .entry-org {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .entry-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 8px;
+    }
+    .bullets { padding-left: 16px; list-style: disc; }
+    .bullets li {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .stack {
+      font-size: 12px;
+      color: #5f716a;
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+    .stack strong { color: var(--ink); font-weight: 600; }
+
+    /* Sidebar */
+    .skill-group { margin-bottom: 18px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .skill-group p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .simple-list li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 6px 0;
+      border-bottom: 1px solid #eef2f0;
+    }
+    .simple-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .simple-list li:first-child { padding-top: 0; }
+
+    .ref-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    .cv-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #7a8a84;
+    }
+
+    @media (max-width: 800px) {
+      .page { padding: 32px 24px; margin: 16px; }
+      .cv-header { flex-direction: column; }
+      .cv-contact { text-align: left; }
+      .cv-body { grid-template-columns: 1fr; gap: 28px; }
+      .cv-side { padding-left: 0; border-left: none; border-top: 1px solid var(--line); padding-top: 28px; }
+      .toolbar { margin: 16px 16px 0; padding: 0; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12.5px; }
+      .toolbar { display: none !important; }
+      .page {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+      }
+      .cv-section, .entry { break-inside: avoid; }
+      a { color: var(--ink); }
+      @page { margin: 14mm 14mm 14mm 14mm; size: A4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="back" href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to portfolio
+    </a>
+    <button class="btn-print" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Print / Save as PDF
+    </button>
+  </div>
+
+  <main class="page">
+    <header class="cv-header">
+      <div class="cv-identity">
+        <img class="cv-avatar" src="profile.jpg" alt="Portrait of Opeto Isaac" width="92" height="92">
+        <div>
+          <h1 class="cv-name">Opeto Isaac</h1>
+          <p class="cv-title">Software Engineering Student &amp; Full-Stack Developer</p>
+        </div>
+      </div>
+      <div class="cv-contact">
+        <span>Uganda</span>
+        <span><a href="mailto:opetoisaac21@gmail.com">opetoisaac21@gmail.com</a></span>
+        <span><a href="https://github.com/isco-17">github.com/isco-17</a></span>
+      </div>
+    </header>
+    <div class="cv-body">
+      <div class="cv-main">
+        <section class="cv-section">
+          <h2 class="sec-title">Professional Summary</h2>
+          <p class="summary">
+            Software engineering student at Makerere University and full-stack developer with hands-on experience
+            designing, building, and maintaining secure, scalable web applications and digital platforms. Comfortable
+            across the full stack &mdash; from responsive front-end interfaces to robust back-end services, APIs,
+            and databases. Experienced in translating requirements into reliable software solutions, implementing
+            security and data-protection practices, and collaborating with teams to deliver digital products. Seeking
+            a full-stack engineering role or internship where I can contribute to meaningful, high-quality systems.
+          </p>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="sec-title">Project Experience</h2>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-role">NextCrop &mdash; AgriTech Advisory Platform</h3>
+              <span class="entry-date">2026</span>
+            </div>
+            <p class="entry-org">Full-Stack Engineer &bull; <a href="https://github.com/Isco-17/Next">github.com/Isco-17/Next</a></p>
+            <ul class="bullets">
+              <li>Built a satellite-informed crop rotation platform for smallholder farmers in the Lango sub-region, Uganda, delivering 4-season planting plans via web and USSD.</li>
+              <li>Implemented backend services and a pure-Python rule engine that combines NASA climate data (rainfall, soil moisture, season onset) with agronomist-reviewed rules.</li>
+              <li>Developed secure phone/OTP authentication, data models, and APIs; integrated PostgreSQL/PostGIS, Redis, and Celery for ingestion and background processing.</li>
+              <li>Contributed to a React/TypeScript PWA frontend with typed API clients and offline-aware UX.</li>
+            </ul>
+            <p class="stack"><strong>Stack:</strong> Python, FastAPI, React, TypeScript, PostgreSQL/PostGIS, Redis, Celery, Docker</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-role">BEBONE &mdash; Warehouse &amp; Inventory Management Backend</h3>
+              <span class="entry-date">2026</span>
+            </div>
+            <p class="entry-org">Backend Engineer &bull; <a href="https://github.com/Isco-17/BEBONE">github.com/Isco-17/BEBONE</a></p>
+            <ul class="bullets">
+              <li>Built a modular-monolith backend for warehouse and inventory management with stateless HS256 JWT auth, rotating hashed refresh tokens, BCrypt password hashing, and login rate limiting.</li>
+              <li>Implemented RBAC and backend-enforced warehouse/location scope, product catalogue, and an append-only audit trail.</li>
+              <li>Designed an append-only stock movement ledger with PostgreSQL triggers blocking UPDATE/DELETE, plus receipts, issues, atomic transfers, returns, adjustments, reversals, and stock counts.</li>
+              <li>Enforced concurrency-safe balances with pessimistic row locking and optimistic versioning, negative-stock rejection, idempotency-key duplicate protection, and ledger/balance reconciliation.</li>
+              <li>Delivered permission-scoped stock reports with CSV export, Flyway migrations (V1&ndash;V6), OpenAPI docs, CI, and 36 automated unit/integration/authorisation/concurrency tests.</li>
+            </ul>
+            <p class="stack"><strong>Stack:</strong> Java 21, Spring Boot 3.5, PostgreSQL 17, Flyway, Maven, Docker, Testcontainers</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-role">CineNorth &mdash; Filmmaking Platform &amp; CMS</h3>
+              <span class="entry-date">2026</span>
+            </div>
+            <p class="entry-org">Full-Stack Engineer &bull; <a href="https://github.com/Isco-17/CineNorth">github.com/Isco-17/CineNorth</a></p>
+            <ul class="bullets">
+              <li>Built a public filmmaking website and admin CMS for a Northern Uganda media brand, covering film catalog, services, testimonials, and inquiries.</li>
+              <li>Implemented JWT-based admin auth with refresh rotation, media uploads, SEO metadata/sitemap, and analytics hooks.</li>
+              <li>Delivered a React/TypeScript frontend backed by a Node/Express + Prisma + PostgreSQL API.</li>
+            </ul>
+            <p class="stack"><strong>Stack:</strong> React, TypeScript, Node.js, Express, Prisma, PostgreSQL</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-role">VoteSecure &mdash; Online Voting System</h3>
+              <span class="entry-date">2025</span>
+            </div>
+            <p class="entry-org">Full-Stack Developer (Team Project) &bull; <a href="https://github.com/Isco-17/voting-">github.com/Isco-17/voting-</a></p>
+            <ul class="bullets">
+              <li>Co-built a secure web-based voting platform for universities/organizations with admin election management and voter verification.</li>
+              <li>Implemented voting logic, results handling, voter UI flows, and deployment configuration (Docker/Render).</li>
+              <li>Enforced integrity controls including role-based access, CSRF protection, and database-level double-vote prevention.</li>
+            </ul>
+            <p class="stack"><strong>Stack:</strong> Laravel 11, PHP, MySQL/SQLite, Bootstrap, Docker</p>
+          </article>
+        </section>
+      </div>
+      <aside class="cv-side">
+        <section class="cv-section">
+          <h2 class="sec-title">Technical Skills</h2>
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <p>Python, TypeScript, JavaScript, PHP, Java, SQL, HTML/CSS</p>
+          </div>
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <p>React, Next.js, Vite, Tailwind CSS, Bootstrap, Responsive UI, Accessibility-aware design</p>
+          </div>
+          <div class="skill-group">
+            <h3>Backend &amp; APIs</h3>
+            <p>FastAPI, Spring Boot 3, Node.js, Express, Laravel, REST API design, JWT auth</p>
+          </div>
+          <div class="skill-group">
+            <h3>Databases &amp; Caching</h3>
+            <p>PostgreSQL, PostGIS, SQLite, Redis, Flyway, Prisma, SQLAlchemy, Alembic</p>
+          </div>
+          <div class="skill-group">
+            <h3>DevOps &amp; Tools</h3>
+            <p>Git &amp; GitHub, Docker, Linux, CI/CD, Render, Nginx, Celery, Maven</p>
+          </div>
+          <div class="skill-group">
+            <h3>Practices</h3>
+            <p>Secure coding, RBAC, input validation, testing, debugging, performance troubleshooting, technical documentation</p>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="sec-title">Education</h2>
+          <div class="entry">
+            <h3 class="entry-role" style="font-size:14px;">Software Engineering (Undergraduate)</h3>
+            <p class="entry-org">Makerere University</p>
+            <p class="entry-desc" style="margin-bottom:0;">Kampala, Uganda &bull; Currently studying</p>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="sec-title">Core Strengths</h2>
+          <ul class="simple-list">
+            <li>End-to-end product delivery</li>
+            <li>Translating requirements into solutions</li>
+            <li>Secure &amp; scalable system design</li>
+            <li>API &amp; database design</li>
+            <li>Debugging &amp; performance tuning</li>
+            <li>Team collaboration &amp; communication</li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="sec-title">Languages</h2>
+          <ul class="simple-list">
+            <li>English (Professional)</li>
+            <li>Luo / Lango (Native)</li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="sec-title">References</h2>
+          <p class="ref-note">Available upon request.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="cv-footer">
+      <span>Opeto Isaac &mdash; Software Engineering Student &amp; Full-Stack Developer</span>
+      <span>opetoisaac21@gmail.com &bull; github.com/isco-17</span>
+    </footer>
+  </main>
+</body>
+</html>
